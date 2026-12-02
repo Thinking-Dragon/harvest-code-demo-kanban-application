@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Kanban application">
+      <header class="app__header">
+        <h1 class="app__title">Kanban Board</h1>
+        <form id="task-form" class="task-form" novalidate>
+          <label class="task-form__label" for="task-title">Task</label>
+          <input
+            id="task-title"
+            name="title"
+            class="task-form__input"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Add a new task"
+            required
+          />
+          <button type="submit" class="task-form__button">Add</button>
+        </form>
+      </header>
+
+      <section id="board" class="board" aria-label="Kanban columns"></section>
+    </main>
+
+    <template id="column-template">
+      <article class="column" data-column-id="">
+        <header class="column__header">
+          <h2 class="column__title"></h2>
+          <span class="column__count" aria-live="polite"></span>
+        </header>
+        <ul class="column__tasks" role="list"></ul>
+      </article>
+    </template>
+
+    <template id="task-template">
+      <li class="task" data-task-id="">
+        <p class="task__title"></p>
+        <div class="task__actions"></div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
